@@ -14,3 +14,8 @@ If things are consistent, even if they're not ideal, they're easier to fix and i
 Code is read far more often than it's written. Our code should be easy enough to understand without comments. Naming should be taken with care, thinking through how other developers will understand the meaning of the code.
 Logic should be explicit but concise, and "magic" and "clever" code should be avoided.
 Whitespace is your friend, use it smartly to group your code and make it easy to visually scan.
+
+### Context
+There are times to break specific conventions, and it's all about the context. Languages are different and what is ideal in one is not the same as another.
+Code makes a good servant but a terrible master, and ultimately it is here to serve a higher purpose. So in certain situations, such as extremely performance critical contexts or avoiding negative side effects to the user, we should do what is best to accomplish the larger goal.
+
