@@ -218,7 +218,7 @@ TODO
 #### Don't use invisible characters in a regular expression
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-control-regex)
 
-#### Don't use debugger (no-debugger)
+#### Don't use `debugger`
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-debugger)
 
 #### Don't try to delete variables
@@ -251,7 +251,7 @@ TODO
 #### Don't extend native objects
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-extend-native)
 
-#### Don't bind function unnecessarily
+#### Don't bind functions unnecessarily
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-extra-bind)
 
 #### Don't cast to boolean unnecessarily
@@ -263,7 +263,7 @@ TODO
 #### Don't overwrite a function declaration
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-func-assign)
 
-#### Don't use implied eval()
+#### Don't use implied `eval()`
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-implied-eval)
 
 #### Comments must come on their own lines
@@ -284,7 +284,7 @@ TODO
 #### Don't give labels existing variable names
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-label-var)
 
-#### Don't use labels at all
+#### Don't use labels
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-labels)
 
 #### Don't nest blocks unnecessarily
@@ -317,7 +317,7 @@ TODO
 #### Don't use nested ternaries
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-nested-ternary)
 
-#### Don't create functions with the Function constructor
+#### Don't create functions with the `Function` constructor
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-new-func)
 
 #### Use Object literals to create objects
@@ -353,7 +353,7 @@ TODO
 #### Don't use comma operator
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-sequences)
 
-#### Don't use overwrite restricted names
+#### Don't overwrite restricted names
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-shadow-restricted-names)
 
 #### Don't use spaces in function calls
@@ -386,10 +386,10 @@ TODO
 #### Use the operator assignment shorthand
 [ESLint Rule Documentation](http://eslint.org/docs/rules/operator-assignment)
 
-#### Only use single quotes for string literals
+#### Don't use double quotes for string literals
 [ESLint Rule Documentation](http://eslint.org/docs/rules/quotes)
 
-#### You must pass a radix to parseInt
+#### You must pass a radix to `parseInt`
 [ESLint Rule Documentation](http://eslint.org/docs/rules/radix)
 
 #### You must use semicolons
