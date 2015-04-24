@@ -25,16 +25,63 @@ Code makes a good servant but a terrible master, and ultimately it is here to se
 
 ### Common
 
-#### Mixed spaces and tabs
+#### Has extra newlines
 TODO
 
 #### Invalid whitespace
 TODO
 
+#### Mixed spaces and tabs
+TODO
+
 ### CSS
+#### Sort Properties
+TODO
+
+#### Hex should be all upppercase
+TODO
+
+#### Hex can be shortened
+TODO
+
+#### Missing integer
+TODO
+
+#### Missing newlines
+TODO
+
+#### Needs space between comma separated list
+TODO
+
+#### Needs space between selector and bracket
+TODO
+
+#### Needless quotes
+TODO
+
+#### Needless unit
+TODO
+
+#### Trailing newlines
+TODO
+
+#### Trailing comma in selector
+TODO
+
+#### Invalid border reset
+TODO
+
+#### Invalid property spacing
 TODO
 
 ### HTML
+#### Anonymous block containers
+TODO
+
+#### Sort Attributes
+TODO
+
+#### Sort Attribute Values
 TODO
 
 ### JavaScript
