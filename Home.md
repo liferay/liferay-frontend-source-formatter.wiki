@@ -26,11 +26,16 @@ Code makes a good servant but a terrible master, and ultimately it is here to se
 ### Common
 
 #### Mixed spaces and tabs
+TODO
 
 #### Invalid whitespace
+TODO
 
 ### HTML
+TODO
 
 ### CSS
+TODO
 
 ### JavaScript
+TODO
