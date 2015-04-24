@@ -159,3 +159,12 @@ TODO
 
 #### Sort modules in requires array
 TODO
+
+#### Format unary operators
+TODO
+
+#### Format single line comments
+TODO
+
+#### Use `isNaN()`
+TODO
