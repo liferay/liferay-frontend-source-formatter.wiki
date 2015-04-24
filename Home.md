@@ -1,16 +1,16 @@
 Liferay has both a rigorous code review process, and strict rules about how code should be formatted, which was why this tool was created in the first place.
 This document seeks to communicate the main principles behind the conventions and explain the reasoning for the different source code conventions and why you may have gotten a particular error.
 
-# Principles
+## Principles
 There are a few core principles that lie underneath all of the conventions, as arbitrary as they may seem at times.
 When developers don't understand the reasoning for certain rules, they are less likely to absorb why those rules are important and less likely to actually apply them, or look for areas where things could be improved to fit the principles.
 As a company, the Liferay culture values these things in it's code:
 
-## Consistency
+### Consistency
 Consistency is the foundation of trust. Code that is different only to be different causes confusion, and wastes time by forcing other developers to think through which pattern they should apply.
 If things are consistent, even if they're not ideal, they're easier to fix and improve.
 
-## Clarity
+### Clarity
 Code is read far more often than it's written. Our code should be easy enough to understand without comments. Naming should be taken with care, thinking through how other developers will understand the meaning of the code.
 Logic should be explicit but concise, and "magic" and "clever" code should be avoided.
 Whitespace is your friend, use it smartly to group your code and make it easy to visually scan.
