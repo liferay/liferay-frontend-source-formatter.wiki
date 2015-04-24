@@ -111,3 +111,51 @@ TODO
 
 #### Don't use `Liferay.provide` in an aui:script block that has a `use="..."` attribute
 TODO
+
+#### Trailing or leading spaces in arrays
+TODO
+
+#### Invalid spacing between array elements
+TODO
+
+#### Catch statement param should be `e`
+TODO
+
+#### Empty catch statement formatting
+TODO
+
+#### Use dot notation
+TODO
+
+#### Constants should be separated by a single new line
+TODO
+
+#### Format multiline variables
+TODO
+
+#### Format `Liferay.provide()`
+TODO
+
+#### Each variable should have it's own var statement
+TODO
+
+#### Unnecessary semicolon
+TODO
+
+#### Variable/property names should not start with `is`
+TODO
+
+#### No undefined variables
+TODO
+
+#### Don't use variables before they're defined
+TODO
+
+#### Sort constants
+TODO
+
+#### Sort methods/properties
+TODO
+
+#### Sort modules in requires array
+TODO
