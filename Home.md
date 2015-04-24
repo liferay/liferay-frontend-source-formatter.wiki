@@ -335,7 +335,7 @@ TODO
 #### Don't use octal escapes
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-octal-escape)
 
-#### Don't use process.exit()
+#### Don't use `process.exit()`
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-process-exit)
 
 #### Don't use `__proto__`
