@@ -9,6 +9,9 @@ As a company, the Liferay culture values these things in it's code:
 ### Consistency
 Consistency is the foundation of trust. Code that is different only to be different causes confusion, and wastes time by forcing other developers to think through which pattern they should apply.
 If things are consistent, even if they're not ideal, they're easier to fix and improve.
+As styles fall in and out of favor, and coding fads come and go, there is a temptation for different developers to code in a certain way. How do you judge if it's worth changing a pattern?
+**If it's worth changing, it's worth changing everywhere.**
+This keeps us from introducing superficial changes that break convention, and helps ensure the changes we do make are worthwhile.
 
 ### Clarity
 Code is read far more often than it's written. Our code should be easy enough to understand without comments. Naming should be taken with care, thinking through how other developers will understand the meaning of the code.
@@ -85,4 +88,26 @@ TODO
 TODO
 
 ### JavaScript
+#### Invalid argument format
+TODO
+
+#### Invalid bracket format
+TODO
+
+#### Invalid function format
+TODO
+
+#### Don't pass variables to `Liferay.Language.get()`
+TODO
+
+#### Don't use `Liferay.Language.get()` outside of .js files
+TODO
+
+#### Debugging statement
+TODO
+
+#### Variable declaration needs a newline after it
+TODO
+
+#### Don't use `Liferay.provide` in an aui:script block that has a `use="..."` attribute
 TODO
