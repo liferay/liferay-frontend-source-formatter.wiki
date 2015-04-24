@@ -31,10 +31,10 @@ TODO
 #### Invalid whitespace
 TODO
 
-### HTML
+### CSS
 TODO
 
-### CSS
+### HTML
 TODO
 
 ### JavaScript
