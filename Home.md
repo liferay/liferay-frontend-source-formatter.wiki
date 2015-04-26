@@ -29,23 +29,23 @@ Code makes a good servant but a terrible master, and ultimately it is here to se
 ### Common
 
 #### Has extra newlines
-TODO
+There should be no more than 1 empty line between two lines of code.
 
 #### Invalid whitespace
-TODO
+This error indicates that there are invisible whitespace characters in your code. These characters never have any useful purpose and often are inserted by some editors.
 
 #### Mixed spaces and tabs
-TODO
+In Liferay, we use tabs for indentation. This error means you have a space in your indentation.
 
 ### CSS
 #### Sort Properties
-TODO
+All CSS properties and `@includes` should be alphabetized.
 
 #### Hex should be all upppercase
-TODO
+The format for the letters in hex colors should always be uppercase. So `#FFF` is correct, but not `#0cc`.
 
 #### Hex can be shortened
-TODO
+This error means that your hex code can be shortened to 3 characters instead of 6. This is because in CSS, hex colors are actually 3 units of 2 characters, such as `#FF 00 CC`, and if the 2 characters in the group are identical, they can be shortened to `#F0C`.
 
 #### Missing integer
 TODO
