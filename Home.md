@@ -48,44 +48,78 @@ The format for the letters in hex colors should always be uppercase. So `#FFF` i
 This error means that your hex code can be shortened to 3 characters instead of 6. This is because in CSS, hex colors are actually 3 units of 2 characters, such as `#FF 00 CC`, and if the 2 characters in the group are identical, they can be shortened to `#F0C`.
 
 #### Missing integer
-TODO
+Numbers that have decimal places should have a leading number. For instance, `margin: .1em` should instead be `margin: 0.1em`.
+The reason is to make it obvious that it contains a decimal place, which could be easy to miss when visually scanning the code.
 
 #### Missing newlines
-TODO
+Selector blocks should have a single newline between them, and nested selectors should have a single newline between the last property and the first selector.
+```
+	.foo {
+	}
+
+	.bar {
+		padding: 5px;
+
+		.baz {
+			margin: 5px;
+		}
+	}
+```
 
 #### Needs space between comma separated list
-TODO
+Comma-separated lists, such as those in rules like `clip: rect(0,0,0,0)` should have a single space after each comma.
 
 #### Needs space between selector and bracket
-TODO
+Selectors should be have a single space beween the rule and the opening bracket, like so: `.foo {`
 
 #### Needless quotes
-TODO
+In CSS, you don't need to quote values passed into `url()` calls.
 
 #### Needless unit
-TODO
+Whether it's `0px`, `0em`, or `0%`, it is still the same value: `0`.
 
 #### Trailing newlines
-TODO
+This indicates that there is an extraneous newline in the code (perhaps before the close of a rule, or more than one newline together). The most number of lines anything is separated by is 1.
 
 #### Trailing comma in selector
-TODO
+This indicates that your rule has a trailing comma in the selector, like `.foo, {`.
 
 #### Invalid border reset
-TODO
+This indicates that your rule has a border property like `border: none` or `border: 0`. We discourage this because it forces anyone who wishes to add the border back, to also have to duplicate the original color as well.
+For instance, doing this:
+```
+	// Default rule
+	.rule {
+		border: 1px solid #900;
+	}
+	//... some other file
+	.rule {
+		border: none;
+	}
+	// User's theme
+	.rule {
+		border: 1px solid #900;
+	}
+```
+Which as you can see means they have to keep their color and border style in sync and duplicate whatever the default is.
+What's instead better is if you wish to remove a border, do `border-width: 0;`, which has the same effect, but allows someone to add the border back and not require them to duplicate the defaults.
 
 #### Invalid property spacing
-TODO
+This indicates that your property is formatted as something like either `color:#FFF` or `color:  #FFF`.
+There should be exactly one space after the property (and no spaces before).
 
 ### HTML
 #### Anonymous block containers
-TODO
+When someone uses `<div>` without any sort of identifying information, it's usually a code smell that they are trying to use the div for it's side-effects (that it's a block element, and will place it's contents onto it's own line).
+However, this is not good for semantic reasons, as well as the fact that it limits theme developers from being able to style it to behave differently.
+Add either a class or an ID to this element to both make it's purpose clear and give developers a hook into styling it.
 
 #### Sort Attributes
-TODO
+Attributes on elements should be sorted alphabetically.
 
 #### Sort Attribute Values
-TODO
+Values inside of many attributes should be sorted alphabetically. For instance, the names of CSS classes inside of the `class` attribute, or the CSS rules inside of a `style` attribute.
+We try to ignore most attributes where this doesn't make sense, but the general rule is, if there is a list of values in the attribute, it should *probably* be sorted.
 
 ### JavaScript
 #### Invalid argument format
