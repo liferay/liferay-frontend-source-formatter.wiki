@@ -38,6 +38,7 @@ This error indicates that there are invisible whitespace characters in your code
 In Liferay, we use tabs for indentation. This error means you have a space in your indentation.
 
 ### CSS
+
 #### Sort Properties
 All CSS properties and `@includes` should be alphabetized.
 
@@ -123,28 +124,79 @@ We try to ignore most attributes where this doesn't make sense, but the general 
 
 ### JavaScript
 #### Invalid argument format
-TODO
+The general rule here is that if any of the arguments to a function are on their own line, then *all* of the arguments should be on their own line.
+If the function has no arguments, it should be on one line, and if none of the arguments break to a new line, they should all be on the same line.
+If any of the arguments are an anonymous function, or an object with properties, all of the arguments should be on their own line.
+For example:
+```
+	// Invalid
+	alert(1,
+		2,
+	3);
+
+	alert(function(){
+	},
+	1, 2);
+
+	alert(
+		1, 2, 3
+	);
+
+	alert(
+	);
+
+	alert({x: 1});
+
+	// Valid
+	alert({}, 1);
+
+	alert(
+		function() {
+		}
+	);
+
+	alert(1, 2, 3);
+```
 
 #### Invalid bracket format
-TODO
+Whenever you have a closing parenthesis or keyword followed by an opening bracket (like so: `) {`, or `try {`), there should always be exactly 1 space between them.
+This includes `if`, `while`, `for`, `try`, etc.
 
 #### Invalid function format
-TODO
+Anonymous functions, and function declarations should always be formatted as `function() {` with no spaces after the `function` keyword.
 
 #### Don't pass variables to `Liferay.Language.get()`
-TODO
+`Liferay.Language.get()` will do a synchronous AJAX request to the server to retrieve the proper string value for the language key. This is to guarantee correctness, but has many downsides, mainly being that it will lock up the browser until the value has returned. However, we also pre-process `.js` files so that the strings are replaced inline with the proper localized string for the users language, and thereby avoiding the synchronous AJAX calls (or the call to `Liferay.Language.get()` at all).
+When a variable is passed to `Liferay.Language.get()`, the server has no way to resolve the JS variable (since it will be at execution time of that code block), and can't replace the value, in effect forcing a synchronous call.
 
 #### Don't use `Liferay.Language.get()` outside of .js files
-TODO
+For the same reasons as the previous rule, since we don't process non JS files for `Liferay.Language.get()`, this will also trigger a synchronous AJAX call.
 
 #### Debugging statement
-TODO
+This means you have either a `console.log()`, `console.trace()`, `console.warn()`, etc. within your code (basically, any method on the `console` object is assumed to be a debugging statement).
 
 #### Variable declaration needs a newline after it
-TODO
+We distinguish between variable declaration/assignment and code which is acting on those variables.
+eg.
+```
+	// Invalid
+	var foo = function(){
+	};
+	var bar = 0;
+	setTimeout(foo, bar);
+
+	// Valid
+	var foo = function(){
+	};
+	var bar = 0;
+
+	setTimeout(foo, bar);
+```
 
 #### Don't use `Liferay.provide` in an aui:script block that has a `use="..."` attribute
-TODO
+The cause of this is because the purpose of `Liferay.provide` is to provide a function that will be available synchronously but that will execute asynchronously.
+The purpose of the `use="..."` attribute is to load execute the body of the script tag asynchronously.
+By defining a function inside of an asynchronous `<aui:script>` means that the function could be defined at any time, including after when the function is called, which will throw an error.
 
 #### Trailing or leading spaces in arrays
 TODO
