@@ -128,8 +128,8 @@ The general rule here is that if any of the arguments to a function are on their
 If the function has no arguments, it should be on one line, and if none of the arguments break to a new line, they should all be on the same line.
 If any of the arguments are an anonymous function, or an object with properties, all of the arguments should be on their own line.
 For example:
+##### Invalid
 ```
-	// Invalid
 	alert(1,
 		2,
 	3);
@@ -146,8 +146,10 @@ For example:
 	);
 
 	alert({x: 1});
+```
 
-	// Valid
+##### Valid
+```
 	alert({}, 1);
 
 	alert(
@@ -178,14 +180,16 @@ This means you have either a `console.log()`, `console.trace()`, `console.warn()
 #### Variable declaration needs a newline after it
 We distinguish between variable declaration/assignment and code which is acting on those variables.
 eg.
+##### Invalid
 ```
-	// Invalid
 	var foo = function(){
 	};
 	var bar = 0;
 	setTimeout(foo, bar);
+```
 
-	// Valid
+##### Valid
+```
 	var foo = function(){
 	};
 	var bar = 0;
@@ -205,24 +209,28 @@ Here's the possible error flow:
 
 #### Trailing or leading spaces in arrays
 Arrays should not contain spaces at the beginning or end of the array, e.g.
+##### Invalid
 ```
-	// Invalid
 	[ 1, 2, 3 ]
 	[ 1, 2, 3]
 	[1, 2, 3 ]
+```
 
-	//Valid
+##### Valid
+```
 	[1, 2, 3]
 ```
 
 #### Invalid spacing between array elements
 Arrays should have exactly one space between elements
+##### Invalid
 ```
-	// Invalid
 	[1,2,3]
 	[1, 2,  3]
+```
 
-	//Valid
+##### Valid
+```
 	[1, 2, 3]
 ```
 
@@ -247,8 +255,8 @@ Constants should be separated with exactly one line between them, e.g.
 
 #### Format multiline variables
 Variables which span over multiple lines (for instance, strings of multiline HTML), should be formatted so that the start of the last line is aligned to the start of the variable name, not the var keyword, e.g.
+##### Invalid
 ```
-	// Invalid
 	var FOO = '<p>' +
 		'<span></span>'
 	'</p>';
@@ -257,8 +265,10 @@ Variables which span over multiple lines (for instance, strings of multiline HTM
 	'<p>' +
 		'<span></span>'
 	'</p>';
+```
 
-	//Valid
+##### Valid
+```
 	var FOO = '<p>' +
 			'<span></span>'
 		'</p>';
@@ -303,13 +313,22 @@ Undefined variables are either references to implied global objects or going to 
 If the variable is an implied global, add this line to the top of your JS file (assuming the name of the variable is `SomeGlobalVar`): `/* global SomeGlobalVar */` which will remove the error.
 
 #### Sort constants
-Constants should be sorted alphabetically, whenever possible
+Constants should be sorted alphabetically, whenever possible. If the constant is needed to be defined because it's used in another constant later, then it's okay, and we won't flag that as an error.
+However, all others should be sorted.
 
 #### Sort methods/properties
-TODO
+All properties and methods on an object should be sorted alphabetically amongst their type, and the types should be ordered as:
+```
+	var obj = {
+		// Public properties
+		// Public methods
+		// Private methods
+		// Private properties
+	};
+```
 
 #### Sort modules in requires array
-TODO
+Inside of a list of a YUI modules dependencies (which are stored in a requires array), the names of the modules should be alphabetically sorted.
 
 #### Don't use variables before they're defined
 [ESLint Rule Documentation](http://eslint.org/docs/rules/no-use-before-define)
