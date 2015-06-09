@@ -196,55 +196,126 @@ eg.
 #### Don't use `Liferay.provide` in an aui:script block that has a `use="..."` attribute
 The cause of this is because the purpose of `Liferay.provide` is to provide a function that will be available synchronously but that will execute asynchronously.
 The purpose of the `use="..."` attribute is to load execute the body of the script tag asynchronously.
-By defining a function inside of an asynchronous `<aui:script>` means that the function could be defined at any time, including after when the function is called, which will throw an error.
+By defining a function inside of an asynchronous `<aui:script>` means that the function could be defined at any time, including after when the function is called, which will throw an error. This also means that the error could appear sporadically, making for hard to debug issues.
+Here's the possible error flow:
+- Async request is made for the JS
+- Network delay...
+- User clicks on button that tries to execute `foo()`
+- Error thrown because foo is defined in the async callback
 
 #### Trailing or leading spaces in arrays
-TODO
+Arrays should not contain spaces at the beginning or end of the array, e.g.
+```
+	// Invalid
+	[ 1, 2, 3 ]
+	[ 1, 2, 3]
+	[1, 2, 3 ]
+
+	//Valid
+	[1, 2, 3]
+```
 
 #### Invalid spacing between array elements
-TODO
+Arrays should have exactly one space between elements
+```
+	// Invalid
+	[1,2,3]
+	[1, 2,  3]
+
+	//Valid
+	[1, 2, 3]
+```
 
 #### Catch statement param should be `e`
-TODO
+Catch statements are passed an error argument, and that argument name should be `e`.
 
 #### Empty catch statement formatting
-TODO
-
-#### Use dot notation
-TODO
+Empty catch statements should be formatted with the closing bracket exactly 1 line after the opening, e.g.:
+```
+	catch (e) {
+	}
+```
 
 #### Constants should be separated by a single new line
-TODO
+Constants should be separated with exactly one line between them, e.g.
+```
+	var BAR = 1;
+
+	var FOO = 2;
+```
+
 
 #### Format multiline variables
-TODO
+Variables which span over multiple lines (for instance, strings of multiline HTML), should be formatted so that the start of the last line is aligned to the start of the variable name, not the var keyword, e.g.
+```
+	// Invalid
+	var FOO = '<p>' +
+		'<span></span>'
+	'</p>';
+
+	var FOO =
+	'<p>' +
+		'<span></span>'
+	'</p>';
+
+	//Valid
+	var FOO = '<p>' +
+			'<span></span>'
+		'</p>';
+```
 
 #### Format `Liferay.provide()`
-TODO
+`Liferay.provide()` has a very specific method signature, and every argument is required.
+This error usually occurs when someone doesn't understand the purpose of the method.
+It is not a way to create a general function, or a method on a property, and it would not be ideal to do it with `Liferay.provide()`.
+The purpose of `Liferay.provide()` is to declare a function which depends on a set of modules, and only once those modules are loaded, will it execute.
+The signature of the method is:
+
+```
+Liferay.provide(
+	object (to add the method to),
+	string (name of the method),
+	function (to execute once the dependencies are loaded),
+	array (of dependencies)
+);
+```
 
 #### Each variable should have it's own var statement
-TODO
+Variables should not be declared with a single `var` statement, but each one should have it's own.
+The reason for this is because when assigning variables like so:
+```
+	var foo = 1,
+		bar = 2,
+		baz = 3;
+```
+It can become very easy to not see a missing comma, leading to the creation of a global variable.
+Having the `var` statement also helps break up visually the area for declaring variables vs. the area for working with them.
 
 #### Unnecessary semicolon
-TODO
+You only need one semicolon to terminate a line. Anything more than that is not necessary.
 
 #### Variable/property names should not start with `is`
-TODO
+The reason this is logged as an error is because the common convention for getter methods that return a boolean property is to use `isFoo()`, which would return the state of `foo`. However, if the property is named `.isFoo`, the by convention, the getter method would be `.isIsFoo`, which is odd.
+Instead, it's easier to just have `.foo` and `.isFoo()`.
 
 #### No undefined variables
-TODO
-
-#### Don't use variables before they're defined
-TODO
+Undefined variables are either references to implied global objects or going to cause an explicit error.
+If the variable is an implied global, add this line to the top of your JS file (assuming the name of the variable is `SomeGlobalVar`): `/* global SomeGlobalVar */` which will remove the error.
 
 #### Sort constants
-TODO
+Constants should be sorted alphabetically, whenever possible
 
 #### Sort methods/properties
 TODO
 
 #### Sort modules in requires array
 TODO
+
+#### Don't use variables before they're defined
+[ESLint Rule Documentation](http://eslint.org/docs/rules/no-use-before-define)
+
+#### Use dot notation
+[ESLint Rule Documentation](http://eslint.org/docs/rules/dot-notation)
 
 #### Treat `var` as block scoped
 [ESLint Rule Documentation](http://eslint.org/docs/rules/block-scoped-var)
