@@ -114,6 +114,22 @@ There should be exactly one space after the property (and no spaces before).
 When someone uses `<div>` without any sort of identifying information, it's usually a code smell that they are trying to use the div for it's side-effects (that it's a block element, and will place it's contents onto it's own line).
 However, this is not good for semantic reasons, as well as the fact that it limits theme developers from being able to style it to behave differently.
 Add either a class or an ID to this element to both make it's purpose clear and give developers a hook into styling it.
+Why only block level tags? Well, technically it's not all block level items. Items like `<p>` paragraph tags are allowed to be anonymous, since it's they're not usually targetable (and if they are, they're targetable pretty predictably, or will be flagged with a class or ID).
+It's usually just `div` tags that are sprinkled haphazardly, but it's common to see something like:
+```html
+<ul class="list">
+  <li>Foo</li>
+  <li>Bar</li>
+</ul>
+```
+Or a semantically neutral:
+```html
+<div class="generic-list">
+  <span>Foo</span>
+  <span>Bar</span>
+</div>
+```
+But if you find that you have random text blocks dynamically placed in certain areas, you can go with either a `span` or `div`, but in either case, it's better to give it a class name, just in case.
 
 #### Sort Attributes
 Attributes on elements should be sorted alphabetically.
